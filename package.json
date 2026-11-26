@@ -1,0 +1,16 @@
+{
+  "name": "fixframe-vr-backend",
+  "version": "0.1.0",
+  "description": "FixFrame VR API: stores and processes repair-step videos (ffmpeg), serves guides to the Studio and the customer viewer.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning index.js",
+    "seed": "node --disable-warning=ExperimentalWarning seed-demo.js",
+    "create-user": "node --disable-warning=ExperimentalWarning create-user.js",
+    "check": "node check.js"
+  }
+}

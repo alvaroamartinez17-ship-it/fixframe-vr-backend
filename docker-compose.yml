@@ -1,0 +1,28 @@
+services:
+  api:
+    build: .
+    restart: unless-stopped
+    environment:
+      PUBLIC_URL: https://api.fixframe.example.com          # this API's public address
+      VIEWER_URL: https://fixframe.example.com/viewer.html?g={slug}   # frontend viewer; used in QR codes
+      CORS_ORIGINS: https://fixframe.example.com            # the frontend's origin ('*' also works)
+      BRAND_NAME: FixFrame VR
+      SUPPORT_CONTACT: ""                                   # e.g. +49 123 456789 or service@example.com
+    volumes:
+      - data:/data
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    depends_on:
+      - api
+
+volumes:
+  data:
+  caddy_data:
